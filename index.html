@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DJ Zuko | The Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#0A0A0A;--panel:#141210;--line:rgba(200,162,75,.32);--gold:#C8A24B;--foil:#E4C680;--ember:#D9481E;--text:#F3F1EC;--mute:#B4ADA0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font:17px/1.55 Montserrat,system-ui,sans-serif;font-weight:500;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,72px);background:linear-gradient(180deg,#fff1b8,#E4C680 40%,#8a6a22 62%,#E4C680 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(28px,3.8vw,44px);color:var(--foil);margin-bottom:8px}
+h3{font-size:20px;color:var(--text);margin-bottom:6px}
+p{margin:0 0 12px;max-width:64ch}
+a{color:var(--foil)}
+.kicker{font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:12px}
+.lead{font-size:clamp(18px,1.8vw,21px);color:var(--mute);max-width:60ch}
+/* tabs */
+header{position:sticky;top:0;z-index:5;background:rgba(10,10,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:10px max(4vw,14px)}
+.brand{font-family:Cinzel,serif;font-weight:700;color:var(--foil);letter-spacing:.12em;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.brand i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ember);color:#fff;font-style:normal;font-family:Montserrat;font-weight:800;font-size:16px}
+nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:var(--mute);font-weight:700;font-size:14px;letter-spacing:.06em;padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+nav a[aria-current="page"]{background:var(--gold);color:#0A0A0A}
+nav a:focus-visible{outline:3px solid var(--foil);outline-offset:2px}
+section{display:none;padding:clamp(28px,5vw,64px) max(4vw,14px)}
+section.on{display:block}
+.wrap{max-width:1240px;margin:0 auto}
+/* home */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,56px);align-items:center}
+.hero img{width:100%;border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.fact{border-top:1px solid var(--line);padding-top:10px}
+.fact b{display:block;font-family:Cinzel,serif;font-size:clamp(24px,2.8vw,34px);color:var(--foil)}
+.fact span{font-size:14px;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:16px;margin-top:30px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;text-decoration:none;color:var(--text);display:block}
+.card:hover{border-color:var(--gold)}
+.card small{display:block;color:var(--gold);font-weight:700;letter-spacing:.2em;font-size:12px;margin-bottom:6px}
+/* galleries */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:22px 18px;margin-top:22px;align-items:start}
+.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+figure{margin:0}
+figure img,figure video{width:100%;display:block;border-radius:8px;box-shadow:0 12px 30px rgba(0,0,0,.5);background:#111;cursor:zoom-in}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+figcaption b{display:block;color:var(--text);font-size:15px}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.14em;padding:3px 8px;border-radius:4px;background:var(--ember);color:#fff;margin-bottom:6px}
+/* tables + steps */
+.table{width:100%;border-collapse:collapse;margin-top:20px;font-size:16px}
+.table th{text-align:left;color:var(--gold);font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding:10px;border-bottom:1px solid var(--line)}
+.table td{padding:14px 10px;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
+.table td:first-child{font-family:Cinzel,serif;color:var(--foil);white-space:nowrap;font-weight:700}
+.hot td{background:rgba(217,72,30,.09)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px;margin-top:24px;counter-reset:s}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;counter-increment:s}
+.step:before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#0A0A0A;font-weight:800;margin-bottom:10px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px);align-items:start;margin-top:26px}
+.bars{display:grid;gap:12px;margin-top:16px}
+.bars div{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:12px;font-weight:700}
+.bars span{height:22px;border-radius:4px;background:linear-gradient(90deg,var(--gold),var(--foil))}
+.note{font-size:14px;color:var(--mute);margin-top:18px}
+ul{padding-left:20px;margin:8px 0 0}li{margin-bottom:6px}
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;place-items:center;z-index:9;padding:20px;cursor:zoom-out}
+#lb.on{display:grid}#lb img{max-width:100%;max-height:92vh;border-radius:6px}
+@media (max-width:820px){.hero,.split{grid-template-columns:1fr}.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:1fr 1fr}.brand span{display:none}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand"><i>Z</i><span>DJ ZUKO</span></div>
+  <nav aria-label="Pages">
+    <a href="#home">Home</a>
+    <a href="#week">This Week</a>
+    <a href="#look">The Look</a>
+    <a href="#plan">2027 Plan</a>
+    <a href="#ces">CES Week</a>
+    <a href="#content">Content</a>
+    <a href="https://striker9000.github.io/passport-ready-pitch/" target="_blank" rel="noopener">Passport Ready &#8599;</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section id="home"><div class="wrap hero">
+  <div>
+    <div class="kicker">Las Vegas &middot; Afrobeats &middot; Open format</div>
+    <h1>If you want Afrobeats in Vegas, call DJ Zuko.</h1>
+    <p class="lead" style="margin-top:16px">Fridays and Saturdays, 12 midnight to 4AM at Afrobeats After Dark. This page is the plan: what we're posting, what we're building, and the 2027 dates we're going after.</p>
+    <div class="facts">
+      <div class="fact"><b>Fri + Sat</b><span>Weekly residency, 12AM to 4AM</span></div>
+      <div class="fact"><b>4 of 4</b><span>AI assistants that name DJ Zuko for Afrobeats in Vegas (checked Dec 8)</span></div>
+      <div class="fact"><b>42.7M</b><span>Visitors forecast for Vegas in 2027 (UNLV)</span></div>
+    </div>
+  </div>
+  <img src="img/wk_afterdark.jpg" alt="DJ Zuko Afrobeats After Dark flyer, every Friday and Saturday" data-zoom>
+</div>
+<div class="wrap cards">
+  <a class="card" href="#week"><small>THIS WEEK</small><h3>The flyers we're running</h3>Grid post, Story and motion Reel for this weekend.</a>
+  <a class="card" href="#look"><small>THE LOOK</small><h3>One style, four heroes</h3>DJ, ladies, crowd, and DJ with the ladies.</a>
+  <a class="card" href="#plan"><small>2027 PLAN</small><h3>The big weekends</h3>CES, EDC, Women of Power, Hacker Summer Camp, F1.</a>
+  <a class="card" href="#ces"><small>CES WEEK</small><h3>Badge Night, Jan 8 and 9</h3>Turning the tech crowd into After Dark regulars.</a>
+  <a class="card" href="#content"><small>CONTENT</small><h3>How we flood the timeline</h3>Stories most, then Reels, then grid. Every other day.</a>
+</div></section>
+
+<!-- THIS WEEK -->
+<section id="week"><div class="wrap">
+  <div class="kicker">This week</div>
+  <h2>The flyers we're running</h2>
+  <p class="lead">One event, several looks. People forget a flyer in about three days, so the same night goes out again with a fresh design.</p>
+  <div class="grid">
+    <figure><span class="tag">GRID</span><img src="img/wk_afterdark.jpg" alt="Main grid flyer" data-zoom><figcaption><b>Main grid post</b>The mainstay. Stays on the profile.</figcaption></figure>
+    <figure><span class="tag">REEL</span><video src="img/reel.mp4" poster="img/wk_motion.jpg" controls muted playsinline loop preload="none"></video><figcaption><b>Motion Reel, 15 seconds</b>Tap to play.</figcaption></figure>
+    <figure><span class="tag">STORY</span><img src="img/wk_story.jpg" alt="Story flyer" data-zoom><figcaption><b>Story version</b>Throwaway midweek push, gone in 24 hours.</figcaption></figure>
+    <figure><span class="tag">ALT</span><img src="img/wk_editorial.jpg" alt="Gold editorial flyer" data-zoom><figcaption><b>Gold Editorial</b>Second look for later in the week.</figcaption></figure>
+  </div>
+</div></section>
+
+<!-- THE LOOK -->
+<section id="look"><div class="wrap">
+  <div class="kicker">The look</div>
+  <h2>One style, four heroes</h2>
+  <p class="lead">Same layout every time, so people recognize it in a second. Only the photo changes. We rotate ladies flyers and DJ flyers, because women go where women are, and the crowd follows.</p>
+  <div class="grid four">
+    <figure><img src="img/v1_dj.jpg" alt="DJ variation" data-zoom><figcaption><b>1. The DJ</b></figcaption></figure>
+    <figure><img src="img/v2_ladies.jpg" alt="Ladies variation" data-zoom><figcaption><b>2. The ladies</b></figcaption></figure>
+    <figure><img src="img/v3_crowd.jpg" alt="Crowd variation" data-zoom><figcaption><b>3. The crowd</b></figcaption></figure>
+    <figure><img src="img/v4_djladies.jpg" alt="DJ with ladies variation" data-zoom><figcaption><b>4. DJ with the ladies</b></figcaption></figure>
+  </div>
+  <h2 style="margin-top:54px">The styles in rotation</h2>
+  <p class="lead">Picked from 20 concepts. Each one becomes a template, so a new week is a new look in minutes.</p>
+  <div class="grid">
+    <figure><img src="img/s01.jpg" alt="" data-zoom loading="lazy"><figcaption><b>Gold Editorial</b></figcaption></figure>
+    <figure><img src="img/s15.jpg" alt="" data-zoom loading="lazy"><figcaption><b>Zuko Brand Premium</b></figcaption></figure>
+    <figure><img src="img/s16.jpg" alt="" data-zoom loading="lazy"><figcaption><b>Fight Night Card</b></figcaption></figure>
+    <figure><img src="img/s20.jpg" alt="" data-zoom loading="lazy"><figcaption><b>Glitch VHS</b></figcaption></figure>
+    <figure><img src="img/s12.jpg" alt="" data-zoom loading="lazy"><figcaption><b>Torn Paper</b></figcaption></figure>
+    <figure><img src="img/s09.jpg" alt="" data-zoom loading="lazy"><figcaption><b>Editorial Black and Red</b></figcaption></figure>
+    <figure><img src="img/s10.jpg" alt="" data-zoom loading="lazy"><figcaption><b>Kente Frame</b></figcaption></figure>
+    <figure><img src="img/s06.jpg" alt="" data-zoom loading="lazy"><figcaption><b>Neon Brick Wall</b></figcaption></figure>
+    <figure><img src="img/s08.jpg" alt="" data-zoom loading="lazy"><figcaption><b>Liquid Gold Drip</b></figcaption></figure>
+    <figure><img src="img/s14.jpg" alt="" data-zoom loading="lazy"><figcaption><b>Pop Art Halftone</b></figcaption></figure>
+  </div>
+</div></section>
+
+<!-- 2027 PLAN -->
+<section id="plan"><div class="wrap">
+  <div class="kicker">2027 plan</div>
+  <h2>The weekends we're going after</h2>
+  <p class="lead">When the city fills up, we theme the night and push it to that crowd. Highlighted rows land on a Friday or Saturday, our nights.</p>
+  <table class="table">
+    <thead><tr><th>When</th><th>What's in town</th><th>Our move</th></tr></thead>
+    <tbody>
+      <tr class="hot"><td>Jan 8 to 9</td><td>CES, the biggest tech show of the year (Jan 6 to 9)</td><td>Badge Night: CES edition of After Dark</td></tr>
+      <tr class="hot"><td>Jan 23</td><td>Free College Football Playoff concerts, then the title game Jan 25</td><td>After-party for the concert crowd</td></tr>
+      <tr class="hot"><td>Mar 6</td><td>Black Enterprise Women of Power Summit (Mar 7 to 11) and African Restaurant Week</td><td>Grown and gold welcome night</td></tr>
+      <tr class="hot"><td>Apr 3</td><td>AABE 50th National Conference (Apr 4 to 7)</td><td>Welcome night for Black energy professionals</td></tr>
+      <tr class="hot"><td>May 14 to 23</td><td>EDC, two weekends for the first time</td><td>Afro-house nights for the festival crowd</td></tr>
+      <tr><td>Summer</td><td>Netflix House and Bacchanal open, Oasis Aug 20 to 24</td><td>Try-it-out videos and themed weekends</td></tr>
+      <tr class="hot"><td>Aug 6 to 7</td><td>Black Hat and DEF CON, "Hacker Summer Camp"</td><td>Logged Off: Afrobeats after the con</td></tr>
+      <tr class="hot"><td>Nov 20</td><td>Formula 1 race night</td><td>Race weekend edition</td></tr>
+      <tr><td>Late 2027</td><td>Hard Rock opens on the old Mirage site</td><td>New room to pitch</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Dates from organizers and public calendars as of December 2026. Some may shift.</p>
+</div></section>
+
+<!-- CES -->
+<section id="ces"><div class="wrap">
+  <div class="kicker">CES week &middot; Fri Jan 8 + Sat Jan 9</div>
+  <h2>Badge Night at After Dark</h2>
+  <p class="lead">CES fills the city with tech people from all over the world, and after the expo closes they're looking for somewhere to go. We give them a reason to pick us, and we keep them as regulars.</p>
+  <div class="steps">
+    <div class="step"><h3>The hook</h3>Show a CES badge and get on the guest list, plus a shoutout from the booth.</div>
+    <div class="step"><h3>The push</h3>Flyers and Stories all week aimed at the tech crowd, every post tagged back to After Dark.</div>
+    <div class="step"><h3>The night</h3>Afrobeats, amapiano and house for an international crowd that's already in town.</div>
+    <div class="step"><h3>The keep</h3>Guest list names become our list for the next big week.</div>
+  </div>
+  <div class="split">
+    <div><h3>What it costs the room</h3><p>Nothing extra. No discounts, no free drinks. The guest list is ours to run.</p></div>
+    <div><h3>Why it works</h3><p>Big conventions pack the Strip, but most of those visitors have never heard of an Afrobeats night off the Strip. One themed weekend puts us in front of them.</p></div>
+  </div>
+</div></section>
+
+<!-- CONTENT -->
+<section id="content"><div class="wrap">
+  <div class="kicker">Content</div>
+  <h2>How we flood the timeline</h2>
+  <p class="lead">Show up about every other day, in three tiers, without spamming anyone.</p>
+  <div class="split">
+    <div>
+      <h3>Weekly volume</h3>
+      <div class="bars">
+        <div>Stories<span style="width:100%"></span></div>
+        <div>Reels<span style="width:35%"></span></div>
+        <div>Grid<span style="width:22%"></span></div>
+      </div>
+      <p class="note">About 7 to 10 Stories, 2 Reels and 2 grid posts a week.</p>
+    </div>
+    <div>
+      <h3>The rules</h3>
+      <ul>
+        <li>Alternate ladies flyers and DJ flyers.</li>
+        <li>Real photos and our own footage, not AI-looking art.</li>
+        <li>Same event, new look, every couple of days.</li>
+        <li>Collab every flyer with the partners on the night.</li>
+      </ul>
+    </div>
+  </div>
+  <h2 style="margin-top:54px">Vegas, tested</h2>
+  <p class="lead">A response series: we take what the big Vegas channels say is coming in 2027 and actually go try it. What's real, what's hype, and where the culture fits in. Every episode ends with where to find us that weekend.</p>
+  <div class="cards">
+    <div class="card"><small>EPISODE IDEA</small><h3>Is CES worth it for a local?</h3></div>
+    <div class="card"><small>EPISODE IDEA</small><h3>The free concert before the title game</h3></div>
+    <div class="card"><small>EPISODE IDEA</small><h3>Netflix House on walk-in day</h3></div>
+    <div class="card"><small>EPISODE IDEA</small><h3>The no-resort-fee hotel deal, tested</h3></div>
+  </div>
+</div></section>
+</main>
+
+<div id="lb" role="dialog" aria-label="Enlarged flyer"><img alt=""></div>
+<script>
+const tabs=[...document.querySelectorAll('nav a[href^="#"]')],secs=[...document.querySelectorAll('section')];
+function show(){const id=(location.hash||'#home').slice(1);const t=secs.find(s=>s.id===id)?id:'home';
+ secs.forEach(s=>s.classList.toggle('on',s.id===t));tabs.forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+t));
+ tabs.forEach(a=>a.hasAttribute('aria-current')&&a.setAttribute('aria-current','page'));window.scrollTo(0,0)}
+addEventListener('hashchange',show);show();
+const lb=document.getElementById('lb');
+document.addEventListener('click',e=>{const i=e.target.closest('[data-zoom]');if(i){lb.querySelector('img').src=i.src;lb.classList.add('on')}else if(e.target.closest('#lb'))lb.classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+</script>
+</body>
+</html>
