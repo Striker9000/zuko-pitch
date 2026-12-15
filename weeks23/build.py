@@ -5,11 +5,11 @@ L3 = "21+ | RSVP 702-769-7264"
 def cap(first, tags): return f"{first}\n{L2}\n{L3}\n{tags}"
 HOLD = "Hold until the promoter confirms the night is on"
 posts = [
- dict(wk=2, when="TUE DEC 22 · 12:00 PM", file="SHORT_S2_RedSilk", title="The Belly Dancer Shut It Down",
+ dict(wk=2, when="TUE DEC 22 · 12:00 PM", file="SHORT_S2_RedSilk", title="The Belly Dancer Shut It Down", song="Ty's pick",
       caption=cap("The belly dancer shut it down. Afrobeats After Dark, every Fri & Sat, 12AM to 4AM.", "#afrobeats #bellydance #vegasnightlife #lasvegas #djzuko_")),
- dict(wk=2, when="WED DEC 23 · 12:00 PM", file="SHORT_S3_Floor", title="2AM in Vegas Hits Different",
+ dict(wk=2, when="WED DEC 23 · 12:00 PM", file="SHORT_S3_Floor", title="2AM in Vegas Hits Different", song="DOD (Sped Up), JT, clean version",
       caption=cap("2AM in Vegas hits different. Come see for yourself this weekend at Afrobeats After Dark.", "#afrobeats #amapiano #lasvegasnightlife #vegasnightlife #djzuko_")),
- dict(wk=2, when="THU DEC 24 · 12:00 PM", file="SHORT_S7_Ladies", title="The Ladies Came to Party",
+ dict(wk=2, when="THU DEC 24 · 12:00 PM", file="SHORT_S7_Ladies", title="The Ladies Came to Party", song="Inferno, Peruzzi, Zlatan and Shoday",
       caption=cap("The ladies came to party. Bring your girls Fri & Sat, 12AM to 4AM at Afrobeats After Dark.", "#afrobeats #girlsnightout #vegasnightlife #lasvegasdj #djzuko_")),
  dict(wk=2, when="FRI DEC 25 · 12:00 PM", file="FLYER_F1_Friday", title="Friday Flyer", collab=True, hold=HOLD,
       caption=cap("Friday night in Vegas. Afrobeats After Dark, 12AM to 4AM, and I'm on the decks all night.", "#afrobeats #rnb #lasvegasnightlife #vegasnightlife #djzuko_")),
@@ -34,7 +34,7 @@ def card(p):
     c = html.escape(p['caption']).replace('\n','<br>')
     return f'''<article class="post"><video src="{p['file']}.mp4" poster="{p['file']}.jpg" controls playsinline preload="none"></video>
 <div class="info"><div class="when">{html.escape(p['when'])}</div><h3>{html.escape(p['title'])}</h3><div>{pills}</div>{hold}{collab}
-<p class="meta">Song: <b>picked in Instagram when it's scheduled</b></p><p class="cap">{c}</p></div></article>'''
+<p class="meta">Song: <b>{html.escape(p.get('song', "picked in Instagram when it's scheduled"), quote=False)}</b></p><p class="cap">{c}</p></div></article>'''
 
 stories = [("Mon Dec 21","Week 1 recap"),("Tue Dec 22","Wings"),("Wed Dec 23","Booth"),("Thu Dec 24","Birthday section"),
            ("Fri Dec 25","Friday flyer (if the night is on)"),("Sat Dec 26","Saturday flyer (if on)"),("Sun Dec 27","Belly dancer"),
