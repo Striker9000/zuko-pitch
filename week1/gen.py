@@ -48,7 +48,7 @@ footer{{color:var(--mute);font-size:14px;padding-top:24px}}
 <p class="lead">Every video here was cut from last weekend's footage. Each one is scheduled on @djzuko_ with the song from the night laid over it. Times are Las Vegas time.</p>
 <div class="note"><b>Quick check for you:</b> if anyone in these clips shouldn't be posted, or you want a caption changed, tell DJ Zuko before the post time and it gets swapped. The two flyers come to you as collab invites; accept them and they post on your page too.</div>
 {''.join(card(p) for p in posts)}
-<footer>The preview players here use the room sound from the night. On Instagram the posts carry the song listed under each one.</footer>
+<footer>Each preview plays with the same song and section Instagram will play when it posts.</footer>
 </div></body></html>'''
 (D / 'index.html').write_text(page, encoding='utf-8')
 print('ok', len(posts))
