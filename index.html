@@ -26,8 +26,9 @@ header{position:sticky;top:0;z-index:5;background:rgba(10,10,10,.92);backdrop-fi
 .bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:10px max(4vw,14px)}
 .brand{font-family:Cinzel,serif;font-weight:700;color:var(--foil);letter-spacing:.12em;white-space:nowrap;display:flex;align-items:center;gap:10px}
 .brand i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ember);color:#fff;font-style:normal;font-family:Montserrat;font-weight:800;font-size:16px}
-nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
-nav::-webkit-scrollbar{display:none}
+.bar{flex-wrap:wrap}
+nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin-left:auto}
+@media (max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto;width:100%;margin-left:0;justify-content:flex-start;padding-bottom:6px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}nav::-webkit-scrollbar{height:4px}nav::-webkit-scrollbar-thumb{background:var(--gold);border-radius:4px}nav a{padding:10px 12px}nav a:focus-visible{outline-offset:-3px}}
 nav a{flex:none;text-decoration:none;color:var(--mute);font-weight:700;font-size:14px;letter-spacing:.06em;padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center}
 nav a[aria-current="page"]{background:var(--gold);color:#0A0A0A}
 nav a:focus-visible{outline:3px solid var(--foil);outline-offset:2px}
@@ -236,7 +237,7 @@ const tabs=[...document.querySelectorAll('nav a[href^="#"]')],secs=[...document.
 function show(){const id=(location.hash||'#home').slice(1);const t=secs.find(s=>s.id===id)?id:'home';
  secs.forEach(s=>s.classList.toggle('on',s.id===t));tabs.forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+t));
  tabs.forEach(a=>a.hasAttribute('aria-current')&&a.setAttribute('aria-current','page'));window.scrollTo(0,0)}
-addEventListener('hashchange',show);show();
+addEventListener('hashchange',()=>{show();document.querySelector('nav [aria-current]')?.scrollIntoView({inline:'nearest',block:'nearest'})});show();
 const lb=document.getElementById('lb');
 document.addEventListener('click',e=>{const i=e.target.closest('[data-zoom]');if(i){lb.querySelector('img').src=i.src;lb.classList.add('on')}else if(e.target.closest('#lb'))lb.classList.remove('on')});
 addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
